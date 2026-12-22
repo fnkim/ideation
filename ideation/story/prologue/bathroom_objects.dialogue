@@ -1,0 +1,19 @@
+~ sink
+ Your hair clogs the drain.
+=> END
+
+~ bathtub
+It's clean.
+Take a bath?
+- Yes.
+- No.
+	You're clean enough.
+=> END
+
+~ toilet
+It's a toilet.
+Flush the toilet?
+- Yes.
+	You meaninglessly flush the toilet.
+- No.
+	You don't flush the toilet.

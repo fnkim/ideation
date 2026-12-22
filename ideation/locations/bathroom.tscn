@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dko7j7g2gmj6v"]
+
+[ext_resource type="PackedScene" uid="uid://btmhpbgcjaq0k" path="res://locations/location.tscn" id="1_lri53"]
+[ext_resource type="Texture2D" uid="uid://drlcw0erifujw" path="res://locations/Rooms/HOUSE_/Bathroom/Bathroom START SHADED TUB.png" id="2_0p7c8"]
+
+[node name="bathroom" unique_id=158479012 instance=ExtResource("1_lri53")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=1524663987]
+texture = ExtResource("2_0p7c8")
+
+[node name="Camera2D" parent="." index="1" unique_id=1095977599]
+position = Vector2(534, 289)
+limit_left = 1
+limit_top = -4
+limit_right = 1051
+limit_bottom = 595

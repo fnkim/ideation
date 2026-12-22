@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://315rcbub4a6r"]
+
+[ext_resource type="Script" uid="uid://mugxpan8xyvh" path="res://dialogue_ui/balloon.gd" id="1_36de5"]
+[ext_resource type="FontFile" uid="uid://ieg5scvm3e3d" path="res://dialogue_ui/Ideation.ttf" id="2_7wpv7"]
+[ext_resource type="Script" uid="uid://g32um0mltv5d" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd" id="2_qkmqt"]
+[ext_resource type="Texture2D" uid="uid://bs7ku51wtt3fu" path="res://dialogue_ui/textbox_blank.png" id="3_4tjfb"]
+[ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
+[ext_resource type="Texture2D" uid="uid://di3x5a0ki52fq" path="res://dialogue_ui/textbox.png" id="4_bu425"]
+[ext_resource type="Texture2D" uid="uid://dlann0wcq6q08" path="res://dialogue_ui/namebox_hatty.png" id="5_6j0pa"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nnhnk"]
+texture = ExtResource("3_4tjfb")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1, 1, 1, 0.8235294)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_85bhg"]
+texture = ExtResource("3_4tjfb")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gdgs3"]
+texture = ExtResource("3_4tjfb")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1g8en"]
+texture = ExtResource("3_4tjfb")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1, 1, 1, 0.8235294)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vr2g7"]
+texture = ExtResource("4_bu425")
+texture_margin_left = 60.0
+texture_margin_top = 60.0
+texture_margin_right = 60.0
+texture_margin_bottom = 60.0
+
+[sub_resource type="Theme" id="Theme_qq3yp"]
+default_font_size = 20
+Button/font_sizes/font_size = 16
+Button/fonts/font = ExtResource("2_7wpv7")
+Button/styles/disabled = SubResource("StyleBoxTexture_nnhnk")
+Button/styles/focus = SubResource("StyleBoxTexture_85bhg")
+Button/styles/hover = SubResource("StyleBoxTexture_gdgs3")
+Button/styles/normal = SubResource("StyleBoxTexture_1g8en")
+MarginContainer/constants/margin_bottom = 17
+MarginContainer/constants/margin_left = 40
+MarginContainer/constants/margin_right = 30
+MarginContainer/constants/margin_top = 15
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_vr2g7")
+
+[node name="ExampleBalloon" type="CanvasLayer" unique_id=38036521]
+layer = 100
+script = ExtResource("1_36de5")
+
+[node name="Balloon" type="Control" parent="." unique_id=154399927]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_qq3yp")
+
+[node name="dialogue_box" type="MarginContainer" parent="Balloon" unique_id=1302081376]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -397.0
+offset_top = 386.99997
+offset_right = 187.2857
+offset_bottom = 571.0
+grow_horizontal = 2
+scale = Vector2(1.4, 1.4)
+
+[node name="PanelContainer" type="PanelContainer" parent="Balloon/dialogue_box" unique_id=2145270309]
+clip_children = 2
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 1
+
+[node name="dialogue_margin" type="MarginContainer" parent="Balloon" unique_id=903640783]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 431.0
+offset_right = 946.0
+offset_bottom = 583.0
+
+[node name="DialogueLabel" type="RichTextLabel" parent="Balloon/dialogue_margin" unique_id=266453798]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("2_7wpv7")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+fit_content = true
+script = ExtResource("2_qkmqt")
+skip_pause_at_abbreviations = PackedStringArray("Mr", "Mrs", "Ms", "Dr", "etc", "eg", "ex")
+metadata/_custom_type_script = "uid://g32um0mltv5d"
+
+[node name="CenterContainer" type="CenterContainer" parent="Balloon" unique_id=1087901387]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/CenterContainer" unique_id=1801308483 node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+offset_transform_enabled = true
+theme_override_constants/separation = 2
+alignment = 1
+script = ExtResource("3_72ixx")
+response_template = NodePath("ResponseExample")
+auto_focus_first_item = false
+
+[node name="ResponseExample" type="Button" parent="Balloon/CenterContainer/ResponsesMenu" unique_id=1446810977]
+texture_filter = 1
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 30
+text = "Response example"
+
+[node name="Namebox" type="TextureRect" parent="Balloon" unique_id=44054019]
+visible = false
+layout_mode = 0
+offset_left = 271.0
+offset_top = 395.0
+offset_right = 507.0
+offset_bottom = 490.0
+texture = ExtResource("5_6j0pa")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1162558754]
+unique_name_in_owner = true
+
+[connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
+[connection signal="response_selected" from="Balloon/CenterContainer/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

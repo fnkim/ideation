@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b36holxxevgv7"
+path="res://.godot/imported/bathroom_objects.dialogue-6912cbd654aff8b119b79b9cedb76d64.tres"
+
+[deps]
+
+source_file="res://story/prologue/bathroom_objects.dialogue"
+dest_files=["res://.godot/imported/bathroom_objects.dialogue-6912cbd654aff8b119b79b9cedb76d64.tres"]
+
+[params]
+
+defaults=true
