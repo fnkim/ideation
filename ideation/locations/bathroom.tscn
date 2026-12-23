@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://btmhpbgcjaq0k" path="res://locations/location.tscn" id="1_lri53"]
 [ext_resource type="Texture2D" uid="uid://drlcw0erifujw" path="res://locations/Rooms/HOUSE_/Bathroom/Bathroom START SHADED TUB.png" id="2_0p7c8"]
+[ext_resource type="PackedScene" uid="uid://cighpe22d5v3x" path="res://components/interactable.tscn" id="3_wqeak"]
 
 [node name="bathroom" unique_id=158479012 instance=ExtResource("1_lri53")]
 
@@ -14,3 +15,6 @@ limit_left = 1
 limit_top = -4
 limit_right = 1051
 limit_bottom = 595
+
+[node name="Interactable" parent="." index="2" unique_id=403802943 instance=ExtResource("3_wqeak")]
+position = Vector2(585, 383)
